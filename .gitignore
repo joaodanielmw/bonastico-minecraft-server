@@ -1,0 +1,6 @@
+.env
+
+data
+datapacks/bukkit
+plugins/*
+!plugins/*.jar

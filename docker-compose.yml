@@ -1,0 +1,23 @@
+services:
+  minecraft:
+    image: itzg/minecraft-server:java25-alpine
+    stdin_open: true
+    tty: true
+    ports:
+      - ${MCSERVER_PORT}:25565
+      - 25575:25575 # RCON port
+    environment:
+      EULA: "TRUE"
+      ONLINE_MODE: "FALSE"
+      RCON_PASSWORD: ${MCSERVER_RCON_PASSWORD}
+      MEMORY: ${MCSERVER_MEMORY}
+      TYPE: ${GAME_TYPE}
+      DIFFICULTY: ${GAME_DIFFICULTY}
+      VERSION: ${GAME_VERSION}
+      # ICON: server-icon.png
+      MOTD: ${MOTD}
+    volumes:
+      - ./data:/data
+      - ./plugins:/data/plugins
+      - ./datapacks:/data/world/datapacks
+    restart: unless-stopped
